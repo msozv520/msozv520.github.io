@@ -26,7 +26,7 @@
   "name": "Mehdi Vassigh Ansari",
   "inLanguage": "de",
   "dateCreated": "2026-11-24T12:00:00+01:00",
-  "dateModified": "2026-12-09T12:00:00+01:00",
+  "dateModified": "2026-12-09T18:00:00+01:00",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://mehdi-vassigh-ansari.de/#person",
@@ -308,13 +308,13 @@ footer img { height: 44px; width: auto; }
 .motion .rein { transform: translateY(16px); }
 .rein { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 
-@media (max-width: 1140px) {
+@media (max-width: 860px) {
   .top .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; gap: 6px 16px; }
   .social { margin-left: auto; }
   .top nav { order: 3; width: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; gap: 18px; padding: 4px 0 10px; font-size: 15px; white-space: nowrap; -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
   .top nav::-webkit-scrollbar { display: none; }
 }
-@media (max-width: 980px) {
+@media (max-width: 860px) {
   .top .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; gap: 6px 16px; }
   .social { margin-left: auto; }
   .top nav { order: 3; width: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; gap: 18px; padding: 4px 0 10px; font-size: 15px; white-space: nowrap; -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
@@ -337,8 +337,33 @@ footer img { height: 44px; width: auto; }
   .kontakt .wellen { opacity: .35; }
   .zitat .linie { width: 320px; height: 320px; }
 }
-@media (max-width: 520px) { .saetze li { overflow-wrap: break-word; hyphens: auto; font-size: clamp(22px, 7vw, 30px); gap: 14px; } .saetze li i { width: 36px; height: 28px; } .me { font-size: 16px; } .social a { width: 30px; } .gross { font-size: clamp(34px, 10.5vw, 58px); } .zitat blockquote { font-size: clamp(30px, 9vw, 40px); } .cards, .gallery { grid-template-columns: 1fr; } .lauf-spur { font-size: 24px; } .saetze { padding-top: 80px; } }
+@media (max-width: 520px) { .saetze li { hyphens: manual; overflow-wrap: normal; font-size: clamp(20px, 6.2vw, 30px); gap: 14px; } .saetze li i { width: 36px; height: 28px; } .me { font-size: 16px; } .social a { width: 30px; } .gross { font-size: clamp(34px, 10.5vw, 58px); } .zitat blockquote { font-size: clamp(30px, 9vw, 40px); } .cards, .gallery { grid-template-columns: 1fr; } .lauf-spur { font-size: 24px; } .saetze { padding-top: 80px; } }
 @media (prefers-reduced-motion: reduce) { .lauf-spur, .rahmen .kreis { animation: none; } .motion .rein { transform: none; } }
+
+/* Umbau 12/2026: Kontakt-Knopf, Neu-Streifen, Unterbereiche, Fotoreiter */
+.top nav { align-items: center; }
+.top nav .nav-kontakt { background: var(--rot); color: #fff; opacity: 1; padding: 7px 16px; border-radius: 999px; }
+.top nav .nav-kontakt:hover { color: #fff; background: #c4000d; }
+.neu { display: flex; align-items: center; gap: 14px; margin: 46px 0 0; padding: 14px 20px; border: 1px solid var(--linie); border-left: 4px solid var(--gelb); border-radius: 12px; background: rgba(12,24,32,.6); text-decoration: none; }
+.neu:hover { color: inherit; border-color: rgba(255,255,255,.3); border-left-color: var(--gelb); }
+.neu-marke { flex: none; background: var(--gelb); color: #1d3342; font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.neu-titel { font-weight: 700; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.neu-pfeil { margin-left: auto; flex: none; color: var(--rot); font-weight: 700; font-size: 15px; }
+.unter + .unter { margin-top: 64px; }
+.unter-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.unter-head h3 { margin: 0; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; color: var(--gelb); }
+.unter-head .more { font-size: 15px; color: var(--muted); }
+.reiter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.reiter button { font: inherit; font-weight: 700; font-size: 15px; color: #fff; background: transparent; border: 2px solid rgba(255,255,255,.35); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.reiter button:hover { border-color: #fff; }
+.reiter button[aria-selected="true"] { background: #fff; border-color: #fff; color: var(--rot); }
+.album-info { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.album + .album { margin-top: 40px; }
+.album-js .album + .album { margin-top: 0; }
+.album[hidden] { display: none; }
+@media (max-width: 1140px) { .top nav { -webkit-mask: none; mask: none; gap: 16px; } }
+@media (max-width: 400px) { .top nav { gap: 12px; font-size: 14.5px; } }
+@media (max-width: 520px) { .neu { gap: 10px; padding: 12px 14px; margin-top: 36px; } .neu-titel { font-size: 15.5px; } .neu-pfeil { display: none; } .reiter button { font-size: 14px; padding: 7px 13px; } .top nav .nav-kontakt { padding: 5px 13px; } }
 
 </style>
 </head>
@@ -350,7 +375,7 @@ footer img { height: 44px; width: auto; }
   <div class="wrap">
     <a class="me" href="./">Mehdi Vassigh Ansari</a>
     <nav aria-label="Seitennavigation">
-      <a href="#haltung">Haltung</a><a href="#ueber-mich">Über mich</a><a href="#positionen">Themen</a><a href="#videos">Videos</a><a href="#texte">Texte</a><a href="#aemter">Ämter</a><a href="#medien">Medien</a><a href="#werdegang">Werdegang</a><a href="#kontakt">Kontakt</a>
+      <a href="#ueber-mich">Über mich</a><a href="#positionen">Themen</a><a href="#texte">Texte</a><a href="#medien">Medien</a><a class="nav-kontakt" href="#kontakt">Kontakt</a>
     </nav>
     <div class="social">
       <a href="mailto:mehdi.vassigh-ansari@jusos-aachen.de" aria-label="E-Mail" title="E-Mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
@@ -374,6 +399,7 @@ footer img { height: 44px; width: auto; }
 <div class="lauf-rahmen"><div class="lauf" aria-label="Meine Themen"><div class="lauf-spur"><span>Bezahlbares Wohnen</span><span>Bildung für alle</span><span>Verteilung statt Spaltung</span><span>Demokratie verteidigen</span><span>Vielfalt in die Mitte</span><span>Gegen Rassismus</span><span>Aachen mitten in Europa</span><span aria-hidden="true">Bezahlbares Wohnen</span><span aria-hidden="true">Bildung für alle</span><span aria-hidden="true">Verteilung statt Spaltung</span><span aria-hidden="true">Demokratie verteidigen</span><span aria-hidden="true">Vielfalt in die Mitte</span><span aria-hidden="true">Gegen Rassismus</span><span aria-hidden="true">Aachen mitten in Europa</span></div></div></div>
 
 <div class="wrap">
+  <a class="neu" href="https://mehdivas.substack.com/p/die-brandmauer-hatte-funf-locher"><span class="neu-marke">Neu</span><span class="neu-titel">Die Brandmauer hatte fünf Löcher …</span><span class="neu-pfeil">Lesen →</span></a>
   <section class="saetze" id="haltung"><ul>
     <li><i class="form" aria-hidden="true"></i>Politik muss da ankommen, wo Menschen leben.</li>
     <li><i class="form" aria-hidden="true"></i>Wir lassen uns nicht gegeneinander ausspielen.</li>
@@ -382,7 +408,7 @@ footer img { height: 44px; width: auto; }
   </ul></section>
 
 <section class="sec ueber" id="ueber-mich">
-    <div class="sec-head"><h2>Über mich</h2></div>
+    <div class="sec-head"><h2>Über mich</h2><a class="more" href="#werdegang">Ämter &amp; Werdegang →</a></div>
     <div class="ueber-grid">
       <figure class="ueber-foto"><span class="zoom"><img src="images/portrait-kangol.jpg" alt="Porträt von Mehdi Vassigh Ansari mit Schiebermütze" width="800" height="1200" loading="lazy"></span><figcaption>Foto: Pascal Skwara</figcaption></figure>
       <div class="ueber-text">
@@ -399,7 +425,7 @@ footer img { height: 44px; width: auto; }
   </section>
 
   <section class="sec" id="positionen">
-    <div class="sec-head"><h2>Wofür ich stehe</h2><i class="form linie-klein" aria-hidden="true"></i></div>
+    <div class="sec-head"><h2>Themen</h2><i class="form linie-klein" aria-hidden="true"></i></div>
     <div class="grid">
       <article class="karte"><span class="ic"><img class="ic-rot" src="images/cd/iconrot-antifaschismus.svg" alt="" width="60" height="60"><img class="ic-weiss" src="images/cd/icon-antifaschismus.svg" alt="" width="60" height="60"></span><h3>Demokratie verteidigen</h3><p>Wählen, widersprechen, sich wehren – für diese Rechte werden anderswo Menschen verfolgt. Ich stelle mich gegen Rechtsextremismus und gegen jede Politik, die Menschen ihre Stimme nimmt.</p><span class="beleg"><a href="#ueber-mich">Warum ich nicht zuschauen kann →</a></span></article>
       <article class="karte"><span class="ic"><img class="ic-rot" src="images/cd/iconrot-gemeinschaft.svg" alt="" width="60" height="60"><img class="ic-weiss" src="images/cd/icon-gemeinschaft.svg" alt="" width="60" height="60"></span><h3>Gegen Rassismus und Muslimfeindlichkeit</h3><p>Über 3.000 antimuslimische Vorfälle in einem Jahr sind kein Randphänomen. Ich stelle mich gegen Hass – auf der Straße, im Netz und dort, wo er in Parlamenten wieder salonfähig wird.</p><span class="beleg"><a href="#videos">Rede bei „Wir sind Aachen“ · CLAIM-Lagebild →</a></span></article>
@@ -418,8 +444,31 @@ footer img { height: 44px; width: auto; }
 </section>
 
 <div class="wrap">
-<section class="sec" id="videos">
-    <div class="sec-head"><h2>Videos</h2><span class="more">zum Abspielen antippen · seitlich wischen →</span></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="sec" id="texte">
+    <div class="sec-head"><h2>Texte</h2><a class="more" href="https://mehdivas.substack.com/">Alle Texte auf Substack →</a></div>
+    <div class="texte-liste">
+      <a class="karte text-karte" href="https://mehdivas.substack.com/p/die-brandmauer-hatte-funf-locher"><span class="datum">9. Dezember 2026 · Substack</span><h3>Die Brandmauer hatte fünf Löcher …</h3><p>Seit Dienstag regiert in Sachsen-Anhalt ein AfD-Ministerpräsident. Ins Amt gebracht haben ihn auch Abgeordnete, die ihn eigentlich verhindern sollten.</p><span class="beleg">Weiterlesen →</span></a>
+        <a class="karte text-karte" href="https://mehdivas.substack.com/p/linksruck-endlich"><span class="datum">6. Dezember 2026 · Substack</span><h3>Linksruck? Endlich.</h3><p>Die Welt sieht in den 111 Thesen der SPD einen Marsch in Richtung DDR. Ich habe nachgelesen, was wirklich drinsteht. Und warum die eigentliche Gefahr nicht von außen kommt.</p><span class="beleg">Weiterlesen →</span></a>
+    </div>
+  </section>
+
+<section class="sec" id="medien">
+    <div class="sec-head"><h2>Medien</h2></div>
+    <div class="unter" id="videos">
+      <div class="unter-head"><h3>Videos</h3><span class="more">zum Abspielen antippen · seitlich wischen →</span></div>
     <div class="reels">
       <figure><video src="videos/bundeskongress.mp4" poster="videos/bundeskongress.jpg" controls playsinline preload="none"></video><figcaption><b>Rede auf dem Juso-Bundeskongress</b>in der Aussprache mit Bundesminister Alexander Schweitzer · Nov. 2026</figcaption></figure>
       <figure><video src="videos/rede-okt-2025.mp4" poster="videos/rede-okt-2025.jpg" controls playsinline preload="none"></video><figcaption><b>Rede am Elisenbrunnen</b>„Wir sind Aachen“ · Okt. 2025</figcaption></figure>
@@ -431,31 +480,43 @@ footer img { height: 44px; width: auto; }
       <figure><video src="videos/claim-2024.mp4" poster="videos/claim-2024.jpg" controls playsinline preload="none"></video><figcaption><b>3.080 antimuslimische Vorfälle 2024</b>zum Lagebild der CLAIM-Allianz · Juni 2025</figcaption></figure>
       <figure><video src="videos/gespraech-schulz.mp4" poster="videos/gespraech-schulz.jpg" controls playsinline preload="none"></video><figcaption><b>Im Gespräch mit Martin Schulz</b>„Gegen das Entweder-Oder – für Zusammenhalt und Gerechtigkeit“ · Juni 2025</figcaption></figure>
     </div>
-  </section>
-
-<section class="sec" id="texte">
-    <div class="sec-head"><h2>Texte</h2><a class="more" href="https://mehdivas.substack.com/">Alle Texte auf Substack →</a></div>
-    <div class="texte-liste">
-      <a class="karte text-karte" href="https://mehdivas.substack.com/p/die-brandmauer-hatte-funf-locher"><span class="datum">9. Dezember 2026 · Substack</span><h3>Die Brandmauer hatte fünf Löcher …</h3><p>Seit Dienstag regiert in Sachsen-Anhalt ein AfD-Ministerpräsident. Ins Amt gebracht haben ihn auch Abgeordnete, die ihn eigentlich verhindern sollten.</p><span class="beleg">Weiterlesen →</span></a>
-        <a class="karte text-karte" href="https://mehdivas.substack.com/p/linksruck-endlich"><span class="datum">6. Dezember 2026 · Substack</span><h3>Linksruck? Endlich.</h3><p>Die Welt sieht in den 111 Thesen der SPD einen Marsch in Richtung DDR. Ich habe nachgelesen, was wirklich drinsteht. Und warum die eigentliche Gefahr nicht von außen kommt.</p><span class="beleg">Weiterlesen →</span></a>
     </div>
-  </section>
-
-<section class="sec" id="aemter">
-    <div class="sec-head"><h2>Politische Ämter</h2><span class="more"><a href="https://www.aachen.de/ratsinfo-views/mandatstraeger/EDB-HWifH7Wl9xME/vassigh-ansari/">Ratsinfo Stadt Aachen</a> · <a href="https://gremieninfo.staedteregion-aachen.de/public/kp020?KPLFDNR=1000240">Gremieninfo StädteRegion</a> →</span></div>
-    <ul class="list">
-      <li><span class="when">seit 09/2025</span><span><b>Vorsitzender der Jusos Aachen</b><small>Leitung des Unterbezirks, Kampagnen, Bildungs- und Öffentlichkeitsarbeit</small></span></li>
-      <li><span class="when">seit 09/2026</span><span><b>Bundesvorstand der SPD-AG Migration &amp; Vielfalt</b><small>Kooptiertes Mitglied für Nachwuchsförderung</small></span></li>
-      <li><span class="when">seit 06/2025</span><span><b>Unterbezirksvorstand SPD Aachen</b></span></li>
-      <li><span class="when">seit 12/2024</span><span><a href="https://www.aachen.de/ratsinfo-views/mandatstraeger/EDB-HWifH7Wl9xME/vassigh-ansari/"><b>Sachkundiger Bürger im Rat der Stadt Aachen</b></a><small>SPD-Ratsfraktion · stv. Mitglied im Wohnungs- und Liegenschaftsausschuss</small></span></li>
-      <li><span class="when">seit 12/2025</span><span><a href="https://gremieninfo.staedteregion-aachen.de/public/kp020?KPLFDNR=1000240"><b>Sachkundiger Bürger in der StädteRegion Aachen</b></a><small>und stimmberechtigt im Arbeitskreis der Integrationsräte</small></span></li>
-      <li><span class="when">seit 12/2024</span><span><b>Vorstand SPD-Ortsverein Laurensberg</b></span></li>
-      <li><span class="when">seit 07/2026</span><span><b>74. Studierendenparlament der RWTH Aachen</b><small>Stellvertretendes Mitglied für die Juso-Hochschulgruppe</small></span></li>
-    </ul>
-  </section>
-
-<section class="sec" id="medien">
-    <div class="sec-head"><h2>In den Medien</h2></div>
+    <div class="unter" id="fotos">
+      <div class="unter-head"><h3>Fotos</h3></div>
+      <div class="reiter" role="tablist" aria-label="Fotoalben">
+        <button type="button" role="tab" aria-controls="album-buko" aria-selected="true">Bundeskongress 2026</button>
+        <button type="button" role="tab" aria-controls="album-elisenbrunnen" aria-selected="false">Rede am Elisenbrunnen</button>
+        <button type="button" role="tab" aria-controls="album-diversify" aria-selected="false">Diversify-Festival</button>
+      </div>
+      <div class="album" id="album-buko" role="tabpanel">
+        <p class="album-info">Juso-Bundeskongress 2026 · <a href="#videos">Rede ansehen →</a></p>
+        <div class="gallery">
+      <figure class="wide"><img src="images/buko-mut.jpg" alt="Mehdi Vassigh Ansari am Rednerpult vor dem Motto „Mut statt Mitte“ beim Juso-Bundeskongress 2026" loading="lazy"><figcaption>Foto: @emanuel.manni</figcaption></figure>
+      <figure><img src="images/buko-haende.jpg" alt="Mehdi Vassigh Ansari spricht mit offenen Händen am Rednerpult" loading="lazy"><figcaption>Foto: @emanuel.manni</figcaption></figure>
+      <figure><img src="images/buko-offen.jpg" alt="Mehdi Vassigh Ansari breitet am Rednerpult unter dem Motto „Mut statt Mitte“ die Arme aus" loading="lazy"><figcaption>Bundeskongress 2026</figcaption></figure>
+      <figure><img src="images/buko-zeigen.jpg" alt="Mehdi Vassigh Ansari zeigt beim Reden in den Saal" loading="lazy"><figcaption>Foto: @emanuel.manni</figcaption></figure>
+    </div>
+      </div>
+      <div class="album" id="album-elisenbrunnen" role="tabpanel">
+        <p class="album-info">„Wir sind Aachen“ – Demo gegen Rassismus, Okt. 2025 · <a href="https://www.aachener-zeitung.de/lokales/wir-sind-aachen-–-demo-gegen-rassismus-und-fuer-vielfalt/100297463.html">Bericht lesen →</a></p>
+        <div class="gallery">
+      <figure><img src="images/demo-menge.jpg" alt="Rede vor vielen Menschen am Elisenbrunnen" loading="lazy"><figcaption>Foto: Christian van’t Hoen</figcaption></figure>
+      <figure><img src="images/demo-rede.jpg" alt="Mehdi Vassigh Ansari spricht ins Mikrofon" loading="lazy"><figcaption>Foto: Christian van’t Hoen</figcaption></figure>
+      <figure><img src="images/demo-saeulen.jpg" alt="Rede zwischen den Säulen des Elisenbrunnens" loading="lazy"><figcaption>Foto: Christian van’t Hoen</figcaption></figure>
+    </div>
+      </div>
+      <div class="album" id="album-diversify" role="tabpanel">
+        <p class="album-info">Diversify – Festival der Deutschlandstiftung Integration</p>
+        <div class="gallery">
+      <figure class="wide"><img src="images/diversify-highfive.jpg" alt="High-Five mit anderen Teilnehmenden beim Planspiel auf dem Diversify-Festival" loading="lazy"><figcaption>Gemeinsam geschafft – Planspiel beim Diversify-Festival</figcaption></figure>
+      <figure><img src="images/diversify-rede.jpg?v=2" alt="Mehdi Vassigh Ansari meldet sich im Publikum beim Diversify-Festival" loading="lazy"><figcaption>Abstimmung im Plenum</figcaption></figure>
+      <figure><img src="images/diversify-workshop.jpg" alt="Mehdi Vassigh Ansari erklärt einer Gruppe ein Planspiel" loading="lazy"><figcaption>Workshop mit anderen Stipendiat:innen</figcaption></figure>
+      <figure><img src="images/diversify-gruppe.jpg?v=2" alt="Gruppenfoto aller Teilnehmenden des Diversify-Programms" loading="lazy"><figcaption>Gruppenfoto des Diversify-Programms</figcaption></figure>
+    </div>
+      </div>
+    </div>
+    <div class="unter" id="presse">
+      <div class="unter-head"><h3>Presse</h3></div>
     <div class="cards">
       <a class="card" href="https://www.aachener-zeitung.de/lokales/wir-sind-aachen-–-demo-gegen-rassismus-und-fuer-vielfalt/100297463.html">
         <img src="images/demo-rede.jpg" alt="Rede am Elisenbrunnen" loading="lazy">
@@ -474,38 +535,24 @@ footer img { height: 44px; width: auto; }
         <span class="txt"><span class="src">Jusos Aachen</span><b>Vorstellung im Vorstand</b></span></a>
     </div>
     <p class="credit">Fotos: Christian van’t Hoen (Demo), Pascal Skwara (Delegiertenbild) · Grafik: SPD-AG Migration &amp; Vielfalt · Fellow-Foto: Stiftung Mercator</p>
-  </section>
-
-<section class="sec" id="bundeskongress">
-    <div class="sec-head"><h2>Juso-Bundeskongress 2026</h2><a class="more" href="#videos">Rede ansehen →</a></div>
-    <div class="gallery">
-      <figure class="wide"><img src="images/buko-mut.jpg" alt="Mehdi Vassigh Ansari am Rednerpult vor dem Motto „Mut statt Mitte“ beim Juso-Bundeskongress 2026" loading="lazy"><figcaption>Foto: @emanuel.manni</figcaption></figure>
-      <figure><img src="images/buko-haende.jpg" alt="Mehdi Vassigh Ansari spricht mit offenen Händen am Rednerpult" loading="lazy"><figcaption>Foto: @emanuel.manni</figcaption></figure>
-      <figure><img src="images/buko-offen.jpg" alt="Mehdi Vassigh Ansari breitet am Rednerpult unter dem Motto „Mut statt Mitte“ die Arme aus" loading="lazy"><figcaption>Bundeskongress 2026</figcaption></figure>
-      <figure><img src="images/buko-zeigen.jpg" alt="Mehdi Vassigh Ansari zeigt beim Reden in den Saal" loading="lazy"><figcaption>Foto: @emanuel.manni</figcaption></figure>
-    </div>
-  </section>
-<section class="sec" id="fotos">
-    <div class="sec-head"><h2>„Wir sind Aachen“ – Rede am Elisenbrunnen</h2><a class="more" href="https://www.aachener-zeitung.de/lokales/wir-sind-aachen-–-demo-gegen-rassismus-und-fuer-vielfalt/100297463.html">Bericht lesen →</a></div>
-    <div class="gallery">
-      <figure><img src="images/demo-menge.jpg" alt="Rede vor vielen Menschen am Elisenbrunnen" loading="lazy"><figcaption>Foto: Christian van’t Hoen</figcaption></figure>
-      <figure><img src="images/demo-rede.jpg" alt="Mehdi Vassigh Ansari spricht ins Mikrofon" loading="lazy"><figcaption>Foto: Christian van’t Hoen</figcaption></figure>
-      <figure><img src="images/demo-saeulen.jpg" alt="Rede zwischen den Säulen des Elisenbrunnens" loading="lazy"><figcaption>Foto: Christian van’t Hoen</figcaption></figure>
-    </div>
-  </section>
-
-<section class="sec" id="diversify">
-    <div class="sec-head"><h2>Diversify – Festival der Deutschlandstiftung Integration</h2></div>
-    <div class="gallery">
-      <figure class="wide"><img src="images/diversify-highfive.jpg" alt="High-Five mit anderen Teilnehmenden beim Planspiel auf dem Diversify-Festival" loading="lazy"><figcaption>Gemeinsam geschafft – Planspiel beim Diversify-Festival</figcaption></figure>
-      <figure><img src="images/diversify-rede.jpg?v=2" alt="Mehdi Vassigh Ansari meldet sich im Publikum beim Diversify-Festival" loading="lazy"><figcaption>Abstimmung im Plenum</figcaption></figure>
-      <figure><img src="images/diversify-workshop.jpg" alt="Mehdi Vassigh Ansari erklärt einer Gruppe ein Planspiel" loading="lazy"><figcaption>Workshop mit anderen Stipendiat:innen</figcaption></figure>
-      <figure><img src="images/diversify-gruppe.jpg?v=2" alt="Gruppenfoto aller Teilnehmenden des Diversify-Programms" loading="lazy"><figcaption>Gruppenfoto des Diversify-Programms</figcaption></figure>
     </div>
   </section>
 
 <section class="sec" id="werdegang">
-    <div class="sec-head"><h2>Werdegang</h2></div>
+    <div class="sec-head"><h2>Ämter &amp; Werdegang</h2></div>
+    <div class="unter" id="aemter">
+      <div class="unter-head"><h3>Politische Ämter</h3><span class="more"><a href="https://www.aachen.de/ratsinfo-views/mandatstraeger/EDB-HWifH7Wl9xME/vassigh-ansari/">Ratsinfo Stadt Aachen</a> · <a href="https://gremieninfo.staedteregion-aachen.de/public/kp020?KPLFDNR=1000240">Gremieninfo StädteRegion</a> →</span></div>
+    <ul class="list">
+      <li><span class="when">seit 09/2025</span><span><b>Vorsitzender der Jusos Aachen</b><small>Leitung des Unterbezirks, Kampagnen, Bildungs- und Öffentlichkeitsarbeit</small></span></li>
+      <li><span class="when">seit 09/2026</span><span><b>Bundesvorstand der SPD-AG Migration &amp; Vielfalt</b><small>Kooptiertes Mitglied für Nachwuchsförderung</small></span></li>
+      <li><span class="when">seit 06/2025</span><span><b>Unterbezirksvorstand SPD Aachen</b></span></li>
+      <li><span class="when">seit 12/2024</span><span><a href="https://www.aachen.de/ratsinfo-views/mandatstraeger/EDB-HWifH7Wl9xME/vassigh-ansari/"><b>Sachkundiger Bürger im Rat der Stadt Aachen</b></a><small>SPD-Ratsfraktion · stv. Mitglied im Wohnungs- und Liegenschaftsausschuss</small></span></li>
+      <li><span class="when">seit 12/2025</span><span><a href="https://gremieninfo.staedteregion-aachen.de/public/kp020?KPLFDNR=1000240"><b>Sachkundiger Bürger in der StädteRegion Aachen</b></a><small>und stimmberechtigt im Arbeitskreis der Integrationsräte</small></span></li>
+      <li><span class="when">seit 12/2024</span><span><b>Vorstand SPD-Ortsverein Laurensberg</b></span></li>
+      <li><span class="when">seit 07/2026</span><span><b>74. Studierendenparlament der RWTH Aachen</b><small>Stellvertretendes Mitglied für die Juso-Hochschulgruppe</small></span></li>
+    </ul>
+    </div>
+    <div class="unter">
     <div class="two">
       <div>
         <h3>Stationen</h3>
@@ -526,6 +573,7 @@ footer img { height: 44px; width: auto; }
         </ul>
       </div>
     </div>
+    </div>
   </section>
 
   <section class="kontakt" id="kontakt"><div class="box">
@@ -543,6 +591,22 @@ footer img { height: 44px; width: auto; }
     <span>Mehdi Vassigh Ansari · Aachen</span>
   </div>
 </footer>
+<script>
+/* Fotoalben als Reiter (ohne JavaScript bleiben alle Alben sichtbar) */
+(function () {
+  var box = document.getElementById('fotos'); if (!box) return;
+  var tabs = box.querySelectorAll('[role="tab"]');
+  function zeige(t) {
+    tabs.forEach(function (b) { var an = b === t; b.setAttribute('aria-selected', an); b.tabIndex = an ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !an; });
+  }
+  box.classList.add('album-js');
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { zeige(b); });
+    b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); zeige(n); } });
+  });
+  zeige(tabs[0]);
+})();
+</script>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
